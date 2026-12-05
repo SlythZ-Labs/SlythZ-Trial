@@ -1,22 +1,32 @@
+import type { PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, AudioLines, Bot, Cpu, Workflow, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/home/Reveal";
 
-const cards: { n: string; icon: LucideIcon; title: [string, string]; text: string; tone: "orange" | "dark" }[] = [
-  { n: "01", icon: Bot, title: ["AI Agents", "& Systems"], text: "Autonomous agents, intelligent assistants and RAG systems that work from what your business already knows.", tone: "orange" },
-  { n: "02", icon: Workflow, title: ["Workflow", "Automation"], text: "Intelligent workflows, API integrations and process automation that connect your operations end to end.", tone: "dark" },
-  { n: "03", icon: AudioLines, title: ["Voice AI", "& Calling"], text: "Real-time voice agents and an AI call center that answers every call and hands your team a summary.", tone: "dark" },
-  { n: "04", icon: Cpu, title: ["Custom AI", "Engineering"], text: "LLM applications, data intelligence and bespoke software, integrated into your enterprise systems.", tone: "orange" },
+const cards: { n: string; to: string; icon: LucideIcon; title: [string, string]; text: string; tone: "orange" | "dark" }[] = [
+  { n: "01", to: "/services#ai-ml", icon: Bot, title: ["AI Agents", "& Systems"], text: "Autonomous agents, intelligent assistants and RAG systems that work from what your business already knows.", tone: "orange" },
+  { n: "02", to: "/services#erp", icon: Workflow, title: ["Workflow", "Automation"], text: "Intelligent workflows, API integrations and process automation that connect your operations end to end.", tone: "dark" },
+  { n: "03", to: "/services#ai-ml", icon: AudioLines, title: ["Voice AI", "& Calling"], text: "Real-time voice agents and an AI call center that answers every call and hands your team a summary.", tone: "dark" },
+  { n: "04", to: "/services#web-dev", icon: Cpu, title: ["Custom AI", "Engineering"], text: "LLM applications, data intelligence and bespoke software, integrated into your enterprise systems.", tone: "orange" },
 ];
+
+/** Moves the card's soft highlight to the pointer (mouse only; see .card-glow in index.css). */
+const trackPointer = (e: PointerEvent<HTMLElement>) => {
+  if (e.pointerType !== "mouse") return;
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+};
 
 const Card = ({ c, delay }: { c: (typeof cards)[number]; delay: number }) => {
   const orange = c.tone === "orange";
   return (
     <Reveal delay={delay}>
       <Link
-        to="/services"
-        className={`group flex aspect-[4/5] flex-col justify-between rounded-3xl p-8 shadow-2xl transition-all duration-500 md:p-12 ${
+        to={c.to}
+        onPointerMove={trackPointer}
+        className={`card-glow ${orange ? "card-glow-light" : ""} group relative flex aspect-[4/5] flex-col justify-between rounded-3xl p-8 shadow-2xl transition-all duration-500 md:p-12 ${
           orange
             ? "bg-[#FF4500] hover:shadow-[0_20px_50px_rgba(255,69,0,0.3)]"
             : "border border-white/10 bg-[#111] hover:border-[#FF4500]/50"

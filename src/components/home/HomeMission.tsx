@@ -1,8 +1,10 @@
 import Reveal from "@/components/home/Reveal";
+import ScrollWords from "@/components/home/ScrollWords";
+import SectionLink from "@/components/layout/SectionLink";
 
 const keywords = ["AI AGENTS", "VOICE AI", "AUTOMATION", "LLM & RAG"];
 
-/** A short statement of what SlythZ does, then four capability words in the place of a logo grid. */
+/** A short statement of what SlythZ does, then four capability words (each links to the cards) in the place of a logo grid. */
 const HomeMission = () => (
   <section id="expertise" className="relative py-32">
     <div className="mx-auto max-w-[1280px] px-6">
@@ -10,18 +12,24 @@ const HomeMission = () => (
         <h2 className="mb-12 font-serif text-3xl leading-tight text-white/90 md:text-5xl lg:text-6xl">
           We engineer intelligence around how your business really works.
         </h2>
-        <p className="text-xl font-light leading-relaxed text-gray-500 md:text-2xl">
-          Artificial intelligence, software engineering and thoughtful design, working as one team to solve real problems.
-        </p>
+        <ScrollWords
+          className="text-xl font-light leading-relaxed text-gray-400 md:text-2xl"
+          text="Artificial intelligence, software engineering and thoughtful design, working as one team to solve real problems."
+        />
       </Reveal>
 
-      <div className="mt-32 grid grid-cols-2 items-center justify-items-center gap-8 opacity-40 grayscale transition-all duration-500 hover:opacity-70 md:grid-cols-4">
+      <ul className="mt-32 grid grid-cols-2 items-center justify-items-center gap-x-8 gap-y-2 md:grid-cols-4">
         {keywords.map((k, i) => (
-          <Reveal key={k} delay={i * 100} className="text-xl font-bold tracking-widest">
-            {k}
+          <Reveal as="li" key={k} delay={i * 100}>
+            <SectionLink
+              to="/#works"
+              className="inline-flex min-h-[44px] items-center px-2 text-xl font-bold tracking-widest text-white/40 transition-colors duration-300 hover:text-white"
+            >
+              {k}
+            </SectionLink>
           </Reveal>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 );

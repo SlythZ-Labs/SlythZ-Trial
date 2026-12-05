@@ -1044,3 +1044,31 @@ html:has(.ref-theme) {
 @media (prefers-reduced-motion: reduce) {
   .animate-float-left { animation: none; }
 }
+
+/* Card highlight that follows the mouse (pointer devices only) */
+.card-glow { --mx: 50%; --my: 50%; }
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(255, 69, 0, 0.18), transparent 70%);
+}
+.card-glow-light::before {
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 70%);
+}
+@media (hover: hover) {
+  .card-glow:hover::before { opacity: 1; }
+}
+
+/* Footer wordmark: a touch brighter once it has scrolled into view */
+.wordmark-wrap p { transition: color 1.4s ease; }
+.wordmark-wrap.active p { color: rgba(255, 255, 255, 0.14); }
+
+/* the ping dot beside the clock stops with reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping { animation: none; }
+}

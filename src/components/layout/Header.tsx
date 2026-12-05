@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
 import SectionLink from "@/components/layout/SectionLink";
 import logoWhite from "@/assets/slythz-logo-white.png";
 
@@ -22,6 +22,7 @@ const Header = () => {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -35,7 +36,7 @@ const Header = () => {
   return (
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || menuOpen ? "border-b border-white/5 bg-[#050505]/80 py-3 backdrop-blur-md md:py-4" : "bg-transparent py-5 md:py-8"
+        scrolled || menuOpen ? "border-b border-white/5 bg-[#050505]/80 py-3 backdrop-blur-md md:py-4" : "bg-transparent py-5 md:py-8 [@media(max-height:540px)]:py-3"
       }`}
     >
       <nav className="mx-auto flex max-w-[1280px] items-center justify-between px-6" aria-label="Main">
@@ -50,7 +51,7 @@ const Header = () => {
               key={l.name}
               to={l.to}
               aria-current={pathname === l.to ? "page" : undefined}
-              className="text-sm text-gray-400 transition-colors duration-300 hover:text-white aria-[current=page]:text-white"
+              className="nav-link text-sm text-gray-400 transition-colors duration-300 hover:text-white aria-[current=page]:text-white"
             >
               {l.name}
             </SectionLink>
@@ -75,6 +76,13 @@ const Header = () => {
           </button>
         </div>
       </nav>
+
+      {/* reading progress, a 2px orange line along the bar's lower edge */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#FF4500]"
+        style={{ scaleX: scrollYProgress, opacity: scrolled ? 1 : 0 }}
+      />
 
       <AnimatePresence>
         {menuOpen && (

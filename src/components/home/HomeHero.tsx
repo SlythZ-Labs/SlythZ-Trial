@@ -1,9 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import SectionLink from "@/components/layout/SectionLink";
 import Reveal from "@/components/home/Reveal";
 
 const glow = { textShadow: "0 0 12px rgba(255,255,255,0.71)" };
+const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
+
+/** One headline line that rises out of a mask (plays on load, so it never waits for a scroll). */
+const Line = ({ children, delay, reduce, className = "" }: { children: React.ReactNode; delay: number; reduce: boolean; className?: string }) => (
+  <span className={`block overflow-hidden pb-[0.12em] ${className}`}>
+    <motion.span className="block" initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay, ease }}>
+      {children}
+    </motion.span>
+  </span>
+);
 
 /** Local time in Dhaka, updated every 30 seconds (the small clock under the button). */
 const useDhakaTime = () => {
@@ -21,7 +31,7 @@ const useDhakaTime = () => {
 /**
  * Dark hero: an atmosphere of orange and rose light, a centred serif headline with
  * an italic second line, one ghost button and a clock. As you scroll the text
- * slides down slower than the page and fades. Two hands float in from the corners:
+ * slides down slower than the page and fades. Two hands float in from the corners (shown in full colour):
  * one reaching from the upper left, one receiving at the lower right.
  */
 const HomeHero = () => {
@@ -32,8 +42,22 @@ const HomeHero = () => {
   const opacity = useTransform(scrollY, [0, 600], reduce ? [1, 1] : [1, 0]);
   const time = useDhakaTime();
 
+  // the hands drift a few pixels against the mouse, for depth (mouse only, never with reduced motion)
+  const px = useSpring(useMotionValue(0), { stiffness: 50, damping: 18 });
+  const py = useSpring(useMotionValue(0), { stiffness: 50, damping: 18 });
+  const leftX = useTransform(px, (v) => v * -16);
+  const leftY = useTransform(py, (v) => v * -10);
+  const rightX = useTransform(px, (v) => v * 22);
+  const rightY = useTransform(py, (v) => v * 14);
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
+
   return (
-    <section id="home" ref={ref} className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050505] pb-20 pt-32">
+    <section id="home" ref={ref} onPointerMove={onMove} className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-[#050505] pb-[max(4rem,env(safe-area-inset-bottom))] pt-[max(7rem,calc(env(safe-area-inset-top)+6rem))] sm:pb-20 [@media(max-height:540px)]:pb-8 [@media(max-height:540px)]:pt-[4.5rem]">
       {/* atmosphere: orange light from the top left, rose light from the lower right, fading into the page */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 select-none">
         <div
@@ -49,38 +73,43 @@ const HomeHero = () => {
       </div>
 
       {/* the two floating hands, from the design this follows (hosted on its CDN) */}
-      <div className="pointer-events-none absolute -left-[10%] top-[-10%] z-10 w-[50vw] max-w-[800px] animate-float-left opacity-80 mix-blend-hard-light md:-left-[5%] md:top-[-15%] md:w-[40vw]" aria-hidden="true">
-        <img
-          src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&height=1320"
-          alt=""
-          width={1540}
-          height={1320}
-          decoding="async"
-          className="h-auto w-full object-contain"
-        />
+      <div className="pointer-events-none absolute -left-[7%] top-[4.5rem] z-10 w-[58vw] max-w-[1000px] animate-float-left opacity-95 sm:top-[5rem] sm:w-[46vw] md:-left-[4%] md:top-[3.5rem] md:w-[44vw] lg:w-[38vw] xl:w-[41vw] [@media(max-height:540px)]:top-[3.5rem] [@media(max-height:540px)]:w-[30vw] [@media(max-height:540px)]:opacity-70" aria-hidden="true">
+        <motion.div style={{ x: leftX, y: leftY }}>
+          <img
+            src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&height=1320"
+            alt=""
+            width={1540}
+            height={1320}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </motion.div>
       </div>
-      <div className="pointer-events-none absolute -right-[10%] bottom-[-10%] z-10 w-[45vw] max-w-[700px] animate-float-right opacity-80 mix-blend-hard-light md:-right-[5%] md:bottom-[-5%] md:w-[35vw]" aria-hidden="true">
-        <img
-          src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&height=1002"
-          alt=""
-          width={1542}
-          height={1002}
-          decoding="async"
-          className="h-auto w-full object-contain"
-        />
+      <div className="pointer-events-none absolute -right-[8%] bottom-0 z-10 w-[70vw] max-w-[900px] animate-float-right opacity-95 sm:w-[46vw] md:-right-[3%] md:bottom-[-2%] md:w-[41vw] lg:w-[35vw] xl:w-[38vw] [@media(max-height:540px)]:w-[27vw] [@media(max-height:540px)]:opacity-70" aria-hidden="true">
+        <motion.div style={{ x: rightX, y: rightY }}>
+          <img
+            src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&height=1002"
+            alt=""
+            width={1542}
+            height={1002}
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </motion.div>
       </div>
 
-      <div className="relative z-20 mx-auto flex h-full w-full max-w-[1280px] flex-col items-center justify-center px-6 text-center">
-        <motion.div style={{ y, opacity }} className="mx-auto max-w-4xl">
-          <Reveal>
-            <h1 className="mb-6 font-serif text-5xl font-medium leading-[1.1] tracking-tight text-[#ffe0e0] md:text-7xl" style={glow}>
-              Know and Visualize <br />
-              <span className="font-light italic">the future.</span>
-            </h1>
-          </Reveal>
+      <div className="relative z-20 mx-auto flex h-full w-full max-w-[1280px] flex-col items-center justify-center px-5 text-center sm:px-6 2xl:max-w-[1800px]">
+        <motion.div style={{ y, opacity }} className="mx-auto max-w-4xl 2xl:max-w-6xl">
+          <h1
+            className="mb-4 font-serif font-medium leading-[1.08] tracking-tight text-[#ffe0e0] [text-wrap:balance] sm:mb-6 [@media(max-height:540px)]:mb-3"
+            style={{ ...glow, fontSize: "clamp(2.1rem, min(5vw + 1rem, 8.5vh + 0.4rem), 8.5rem)" }}
+          >
+            <Line delay={0.1} reduce={reduce}>Know and Visualize</Line>
+            <Line delay={0.28} reduce={reduce} className="font-light italic">the future.</Line>
+          </h1>
 
           <Reveal delay={200}>
-            <p className="mx-auto mb-14 max-w-lg text-base font-light leading-relaxed tracking-wide text-[#ffe0e0]/90 md:text-lg" style={glow}>
+            <p className="mx-auto mb-9 max-w-[34ch] font-light leading-relaxed tracking-wide text-[#ffe0e0]/90 [text-wrap:pretty] sm:mb-12 sm:max-w-[44ch] 2xl:max-w-[52ch] [@media(max-height:540px)]:mb-5 [@media(max-height:540px)]:max-w-[60ch]" style={{ ...glow, fontSize: "clamp(0.95rem, 0.35vw + 0.85rem, 1.4rem)" }}>
               We build intelligent AI systems, autonomous agents, and digital solutions that transform how businesses operate.
             </p>
           </Reveal>
@@ -94,8 +123,14 @@ const HomeHero = () => {
               <span className="relative">Explore the capabilities</span>
             </SectionLink>
 
-            <div className="mt-6 flex items-center gap-4 font-mono text-[11px] uppercase tracking-widest text-white/50 md:text-xs">
-              <span>{time}</span>
+            <div className="mt-5 flex items-center gap-4 font-mono [@media(max-height:400px)]:hidden sm:mt-6 [@media(max-height:540px)]:mt-3 text-[11px] uppercase tracking-widest text-white/50 md:text-xs">
+              <span className="flex items-center gap-2">
+                <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4500] opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#FF4500]" />
+                </span>
+                {time}
+              </span>
               <span className="h-3 w-px bg-white/20" />
               <span>Dhaka, BD</span>
             </div>

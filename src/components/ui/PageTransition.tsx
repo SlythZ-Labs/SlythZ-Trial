@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { ReactNode, Suspense, useEffect } from "react";
 import { Loader2 } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -47,7 +48,12 @@ const PageTransition = ({ children }: PageTransitionProps) => {
 
   return (
     <div className="w-full flex-grow flex flex-col min-h-[calc(100vh-100px)] relative">
-      <Suspense fallback={<PageFallback />}>{children}</Suspense>
+      <Suspense fallback={<PageFallback />}>
+        {/* a very short fade when the route changes (opacity only) */}
+        <motion.div key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.28, ease: "easeOut" }} className="flex flex-1 flex-col">
+          {children}
+        </motion.div>
+      </Suspense>
     </div>
   );
 };
