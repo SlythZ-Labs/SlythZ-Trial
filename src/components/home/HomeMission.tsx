@@ -9,11 +9,11 @@ const HomeMission = () => (
   <section id="expertise" className="relative py-32">
     <div className="mx-auto max-w-[1280px] px-6">
       <Reveal className="mx-auto max-w-4xl text-center">
-        <h2 className="mb-12 font-serif text-3xl leading-tight text-white/90 md:text-5xl lg:text-6xl">
+        <h2 className="mb-12 font-serif text-3xl leading-tight text-foreground/90 md:text-5xl lg:text-6xl">
           We engineer intelligence around how your business really works.
         </h2>
         <ScrollWords
-          className="text-xl font-light leading-relaxed text-gray-400 md:text-2xl"
+          className="text-xl font-light leading-relaxed text-muted-foreground md:text-2xl"
           text="Artificial intelligence, software engineering and thoughtful design, working as one team to solve real problems."
         />
       </Reveal>
@@ -23,7 +23,7 @@ const HomeMission = () => (
           <Reveal as="li" key={k} delay={i * 100}>
             <SectionLink
               to="/#works"
-              className="inline-flex min-h-[44px] items-center px-2 text-xl font-bold tracking-widest text-white/40 transition-colors duration-300 hover:text-white"
+              className="inline-flex min-h-[44px] items-center px-2 text-xl font-bold tracking-widest text-foreground/65 transition-colors duration-300 hover:text-foreground"
             >
               {k}
             </SectionLink>

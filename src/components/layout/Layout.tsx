@@ -21,7 +21,7 @@ const Layout = () => {
     <div className="ref-theme ref-home flex min-h-screen flex-col overflow-x-clip bg-background text-foreground selection:bg-[#FF4500] selection:text-white">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
       >
         Skip to content
       </a>

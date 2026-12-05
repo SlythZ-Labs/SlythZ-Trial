@@ -17,20 +17,20 @@ const HomeCta = () => (
         </h2>
       </Reveal>
       <Reveal delay={150}>
-        <p className="mx-auto mt-8 max-w-lg text-lg font-light leading-relaxed text-gray-300">
+        <p className="mx-auto mt-8 max-w-lg text-lg font-light leading-relaxed text-foreground/80">
           Have an idea, a challenge, or an opportunity to explore? Let&apos;s turn it into something intelligent.
         </p>
       </Reveal>
       <Reveal delay={300} className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
         <Link
           to="/contact"
-          className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-8 text-sm font-medium text-black transition-all duration-300 hover:scale-105 hover:bg-gray-100"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground px-8 text-sm font-medium text-background transition-all duration-300 hover:scale-105 hover:bg-foreground/85"
         >
           Start a Project
         </Link>
         <a
           href="mailto:slythz@outlook.com"
-          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/20 px-8 text-sm text-white/80 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-foreground/20 px-8 text-sm text-foreground/80 transition-colors duration-300 hover:bg-foreground/10 hover:text-foreground"
         >
           slythz@outlook.com
         </a>

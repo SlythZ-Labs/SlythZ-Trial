@@ -2,37 +2,29 @@ import { Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/components/ui/ThemeProvider";
 
+/** Shows the mode you would switch TO (a sun while dark, a moon while light). */
 const ThemeToggle = () => {
   const { theme, toggleTheme } = useTheme();
+  const toLight = theme === "dark";
 
   return (
     <button
       onClick={toggleTheme}
-      className="relative w-10 h-10 rounded-full border border-border bg-card flex items-center justify-center text-foreground hover:bg-accent transition-colors duration-200"
-      aria-label="Toggle theme"
+      className="relative flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/60 text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
+      aria-label={toLight ? "Switch to light mode" : "Switch to dark mode"}
+      title={toLight ? "Light mode" : "Dark mode"}
     >
       <AnimatePresence mode="wait" initial={false}>
-        {theme === "light" ? (
-          <motion.div
-            key="sun"
-            initial={{ rotate: -90, scale: 0, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: 90, scale: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <Sun size={18} />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="moon"
-            initial={{ rotate: 90, scale: 0, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: -90, scale: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <Moon size={18} />
-          </motion.div>
-        )}
+        <motion.span
+          key={toLight ? "sun" : "moon"}
+          initial={{ rotate: toLight ? 90 : -90, scale: 0, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          exit={{ rotate: toLight ? -90 : 90, scale: 0, opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          className="flex"
+        >
+          {toLight ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+        </motion.span>
       </AnimatePresence>
     </button>
   );

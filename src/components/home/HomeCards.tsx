@@ -29,31 +29,31 @@ const Card = ({ c, delay }: { c: (typeof cards)[number]; delay: number }) => {
         className={`card-glow ${orange ? "card-glow-light" : ""} group relative flex aspect-[4/5] flex-col justify-between rounded-3xl p-8 shadow-2xl transition-all duration-500 md:p-12 ${
           orange
             ? "bg-[#FF4500] hover:shadow-[0_20px_50px_rgba(255,69,0,0.3)]"
-            : "border border-white/10 bg-[#111] hover:border-[#FF4500]/50"
+            : "border border-border bg-card hover:border-[#FF4500]/50"
         }`}
         aria-label={`${c.title.join(" ")}: learn more`}
       >
         <div className="flex items-start justify-between">
           <span
             className={`grid h-12 w-12 place-items-center rounded-full transition-transform duration-500 ${
-              orange ? "bg-black/10 group-hover:rotate-45" : "bg-white/5 group-hover:scale-110"
+              orange ? "bg-black/10 group-hover:rotate-45" : "bg-foreground/5 group-hover:scale-110"
             }`}
           >
-            <c.icon size={24} className={orange ? "text-black" : "text-white"} aria-hidden="true" />
+            <c.icon size={24} className={orange ? "text-black" : "text-foreground"} aria-hidden="true" />
           </span>
-          <span className={`rounded-full border px-3 py-1 text-sm font-medium ${orange ? "border-black/20 text-black" : "border-white/10 text-white/60"}`}>{c.n}</span>
+          <span className={`rounded-full border px-3 py-1 text-sm font-medium ${orange ? "border-black/20 text-black" : "border-border text-foreground/60"}`}>{c.n}</span>
         </div>
 
         <div>
-          <h3 className={`mb-4 font-serif text-4xl leading-none tracking-tight md:text-5xl ${orange ? "text-black" : "text-white"}`}>
+          <h3 className={`mb-4 font-serif text-4xl leading-none tracking-tight md:text-5xl ${orange ? "text-black" : "text-foreground"}`}>
             {c.title[0]} <br />
             {c.title[1]}
           </h3>
-          <p className={`text-lg leading-snug ${orange ? "text-black/75" : "text-gray-400"}`}>{c.text}</p>
+          <p className={`text-lg leading-snug ${orange ? "text-black/75" : "text-muted-foreground"}`}>{c.text}</p>
         </div>
 
-        <div className={`mt-8 flex h-px w-full items-center ${orange ? "bg-black/10" : "bg-white/10"}`}>
-          <ArrowRight size={16} className={`ml-auto -translate-y-3 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 ${orange ? "text-black" : "text-white"}`} aria-hidden="true" />
+        <div className={`mt-8 flex h-px w-full items-center ${orange ? "bg-black/10" : "bg-foreground/10"}`}>
+          <ArrowRight size={16} className={`ml-auto -translate-y-3 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 ${orange ? "text-black" : "text-foreground"}`} aria-hidden="true" />
         </div>
       </Link>
     </Reveal>
@@ -96,8 +96,8 @@ const HomeCards = () => {
       {/* background pattern */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 opacity-10"
-        style={{ backgroundImage: "radial-gradient(circle, #333 1px, transparent 1px)", backgroundSize: "40px 40px" }}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 opacity-[0.12] dark:opacity-10"
+        style={{ backgroundImage: "radial-gradient(circle, hsl(var(--foreground) / 0.45) 1px, transparent 1px)", backgroundSize: "40px 40px" }}
       />
     </section>
   );
