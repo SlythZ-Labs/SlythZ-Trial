@@ -1,0 +1,88 @@
+rules_version = '2';
+
+// SlythZ Labs – Firestore security rules.
+// Deploy with:  firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Admin allowlist ────────────────────────────────────────────────
+    // Keep in sync with ADMIN_EMAILS in src/lib/admin.ts.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in [
+          'slythz@outlook.com'
+        ];
+    }
+
+    // ── Helpers ────────────────────────────────────────────────────────
+    function str(d, k, min, max) {
+      return d[k] is string && d[k].size() >= min && d[k].size() <= max;
+    }
+    function optStr(d, k, max) {
+      return !(k in d) || (d[k] is string && d[k].size() <= max);
+    }
+    function validEmail(v) {
+      return v is string && v.size() <= 254 && v.matches('^[^@ /]+@[^@ /]+[.][^@ /]+$');
+    }
+
+    // ── Job postings: public read, admin write ─────────────────────────
+    match /jobs/{jobId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ── Contact form: public create only, admin read/delete ────────────
+    match /contactMessages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['fullName', 'email', 'phone', 'company', 'subject', 'message', 'createdAt'])
+        && request.resource.data.keys().hasAll(
+            ['fullName', 'email', 'subject', 'message', 'createdAt'])
+        && str(request.resource.data, 'fullName', 1, 120)
+        && validEmail(request.resource.data.email)
+        && optStr(request.resource.data, 'phone', 40)
+        && optStr(request.resource.data, 'company', 160)
+        && str(request.resource.data, 'subject', 1, 200)
+        && str(request.resource.data, 'message', 1, 5000)
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // ── Career applications: public create only, admin read/delete ─────
+    match /applications/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['fullName', 'email', 'phone', 'roleApplied', 'resumeUrl',
+             'linkedinUrl', 'coverLetter', 'createdAt'])
+        && request.resource.data.keys().hasAll(
+            ['fullName', 'email', 'phone', 'roleApplied', 'resumeUrl', 'createdAt'])
+        && str(request.resource.data, 'fullName', 1, 120)
+        && validEmail(request.resource.data.email)
+        && str(request.resource.data, 'phone', 3, 40)
+        && str(request.resource.data, 'roleApplied', 1, 200)
+        && str(request.resource.data, 'resumeUrl', 8, 2000)
+        && request.resource.data.resumeUrl.matches('^https?://.+')
+        && optStr(request.resource.data, 'linkedinUrl', 2000)
+        && optStr(request.resource.data, 'coverLetter', 5000)
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // ── Newsletter: doc id == lower-case email, create only ────────────
+    match /subscribers/{emailId} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'createdAt'])
+        && validEmail(request.resource.data.email)
+        && emailId == request.resource.data.email
+        && emailId == emailId.lower()
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
