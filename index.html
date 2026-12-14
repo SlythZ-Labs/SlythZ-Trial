@@ -28,53 +28,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
-  <title>SLYTHZ LABS | Know and Visualize the Future. AI Engineering</title>
-  <meta name="title" content="SLYTHZ LABS | Know and Visualize the Future. AI Engineering" />
+  <title>SLYTHZ LABS | AI Engineering &amp; Custom Software Development</title>
+  <meta name="title" content="SLYTHZ LABS | AI Engineering &amp; Custom Software Development" />
   <meta name="description"
-    content="SLYTHZ LABS is an AI engineering company building practical AI systems, autonomous agents, intelligent automation, and custom digital products for real business problems." />
+    content="SLYTHZ LABS builds AI agents, LLM apps, voice AI and automation, plus custom web, mobile, cloud and ERP software. Teams in Dhaka and Darwin." />
   <meta name="keywords"
-    content="AI engineering, AI agents, LLM applications, RAG systems, workflow automation, voice AI, custom AI development, enterprise AI integration" />
+    content="AI engineering, AI agents, LLM applications, RAG systems, voice AI, AI call center, workflow automation, custom software development, web development, mobile app development, cloud solutions, ERP, Bangladesh, Australia" />
   <meta name="author" content="SLYTHZ LABS" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SLYTHZ LABS" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://slythz.com/" />
-  <meta property="og:title" content="SLYTHZ LABS | Know and Visualize the Future. AI Engineering" />
+  <meta property="og:title" content="SLYTHZ LABS | AI Engineering &amp; Custom Software Development" />
   <meta property="og:description"
-    content="SLYTHZ LABS is an AI engineering company building practical AI systems, autonomous agents, intelligent automation, and custom digital products for real business problems." />
+    content="SLYTHZ LABS builds AI agents, LLM apps, voice AI and automation, plus custom web, mobile, cloud and ERP software. Teams in Dhaka and Darwin." />
   <meta property="og:image" content="https://slythz.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SLYTHZ LABS: AI engineering and custom software" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://slythz.com/" />
-  <meta property="twitter:title" content="SLYTHZ LABS | Know and Visualize the Future. AI Engineering" />
+  <meta property="twitter:title" content="SLYTHZ LABS | AI Engineering &amp; Custom Software Development" />
   <meta property="twitter:description"
-    content="SLYTHZ LABS is an AI engineering company building practical AI systems, autonomous agents, intelligent automation, and custom digital products for real business problems." />
+    content="SLYTHZ LABS builds AI agents, LLM apps, voice AI and automation, plus custom web, mobile, cloud and ERP software. Teams in Dhaka and Darwin." />
   <meta property="twitter:image" content="https://slythz.com/og-image.png" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://slythz.com/" />
 
-  <!-- Structured data: who we are, for search engines -->
+  <!-- Structured data: who we are (page-level blocks are added per route at build) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "SLYTHZ LABS",
-      "url": "https://slythz.com/",
-      "logo": "https://slythz.com/favicon.png",
-      "slogan": "Know and Visualize the Future.",
-      "description": "AI engineering company building practical AI systems, autonomous agents, intelligent automation, voice AI and custom digital products.",
-      "email": "slythz@outlook.com",
-      "telephone": "+8801405314238",
-      "sameAs": [
-        "https://x.com/slythzlabs",
-        "https://www.facebook.com/profile.php?id=61574437486274",
-        "https://www.linkedin.com/company/slythzlabs",
-        "https://github.com/SlythZ-Labs"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://slythz.com/#organization",
+          "name": "SLYTHZ LABS",
+          "url": "https://slythz.com/",
+          "logo": "https://slythz.com/favicon.png",
+          "image": "https://slythz.com/og-image.png",
+          "slogan": "Know and Visualize the Future.",
+          "description": "AI-focused technology company. We mainly build AI agents, LLM applications, voice AI and intelligent automation, and we also provide custom software: web, mobile, cloud and ERP.",
+          "email": "slythz@outlook.com",
+          "telephone": "+8801405314238",
+          "knowsAbout": ["AI agents", "LLM applications", "Retrieval-augmented generation", "Voice AI", "Workflow automation", "Web development", "Mobile app development", "Cloud solutions", "ERP and CRM systems", "Data analytics"],
+          "location": [
+            { "@type": "Place", "name": "SLYTHZ LABS Dhaka", "address": { "@type": "PostalAddress", "streetAddress": "98, Sukrabad, Dhanmondi", "addressLocality": "Dhaka", "postalCode": "1207", "addressCountry": "BD" } },
+            { "@type": "Place", "name": "SLYTHZ LABS Darwin", "address": { "@type": "PostalAddress", "streetAddress": "Rapid Creek", "addressLocality": "Darwin", "addressRegion": "Northern Territory", "postalCode": "0810", "addressCountry": "AU" } }
+          ],
+          "sameAs": [
+            "https://x.com/slythzlabs",
+            "https://www.facebook.com/profile.php?id=61574437486274",
+            "https://www.linkedin.com/company/slythzlabs",
+            "https://github.com/SlythZ-Labs"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://slythz.com/#website",
+          "url": "https://slythz.com/",
+          "name": "SLYTHZ LABS",
+          "publisher": { "@id": "https://slythz.com/#organization" },
+          "inLanguage": "en"
+        }
       ]
     }
   </script>

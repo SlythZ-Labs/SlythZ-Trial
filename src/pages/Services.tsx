@@ -1,24 +1,29 @@
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import {
-  Brain, Globe, Smartphone, Cloud, BarChart3, Shield, Database, Cpu, ArrowRight, CheckCircle2, Microscope, Atom,
+  Brain, Globe, Smartphone, Cloud, BarChart3, Shield, Database, Cpu, ArrowRight, CheckCircle2, Microscope, Atom, ChevronDown,
+  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
+import { FAQ, SERVICES, SERVICE_GROUPS } from "@/lib/site-content";
 
-const services = [
-  { id: "ai-ml", icon: Brain, title: "AI & Machine Learning", description: "Transform your business with intelligent automation and predictive analytics.", details: ["Custom AI Model Development", "Natural Language Processing", "Computer Vision Solutions", "Predictive Analytics", "Chatbots & Virtual Assistants", "Recommendation Systems"] },
-  { id: "web-dev", icon: Globe, title: "Web Development", description: "Build scalable, high-performance web applications with modern technologies.", details: ["React & Next.js Development", "Progressive Web Apps (PWA)", "E-commerce Platforms", "Content Management Systems", "API Development & Integration", "Performance Optimization"] },
-  { id: "mobile-dev", icon: Smartphone, title: "Mobile Development", description: "Create native and cross-platform mobile experiences that users love.", details: ["iOS & Android Native Apps", "React Native Development", "Flutter Applications", "Mobile Backend Services", "App Store Optimization", "Push Notifications & Analytics"] },
-  { id: "cloud", icon: Cloud, title: "Cloud Solutions", description: "Migrate, optimize, and scale your infrastructure with cloud expertise.", details: ["AWS, Azure & GCP Services", "Cloud Migration Strategy", "Serverless Architecture", "DevOps & CI/CD Pipelines", "Infrastructure as Code", "Cost Optimization"] },
-  { id: "analytics", icon: BarChart3, title: "Data Analytics", description: "Turn raw data into actionable insights with advanced analytics.", details: ["Business Intelligence Dashboards", "Data Warehousing", "Real-time Analytics", "ETL Pipelines", "Data Visualization", "Custom Reporting Solutions"] },
-  { id: "security", icon: Shield, title: "Cybersecurity", description: "Protect your digital assets with comprehensive security solutions.", details: ["Security Audits & Assessments", "Penetration Testing", "Compliance Solutions (GDPR, HIPAA)", "Identity & Access Management", "Security Monitoring", "Incident Response"] },
-  { id: "erp", icon: Database, title: "ERP & CRM Solutions", description: "Streamline operations with custom enterprise resource planning systems.", details: ["Custom ERP Development", "Salesforce Integration", "SAP Implementation", "Odoo Customization", "Process Automation", "Legacy System Migration"] },
-  { id: "blockchain", icon: Cpu, title: "Blockchain Development", description: "Build decentralized applications and smart contract solutions.", details: ["Smart Contract Development", "DeFi Applications", "NFT Marketplaces", "Supply Chain Solutions", "Cryptocurrency Wallets", "Blockchain Consulting"] },
-  { id: "rnd", icon: Microscope, title: "R&D Solutions", description: "Accelerate innovation with research partnerships, from concept validation to breakthrough prototyping.", details: ["Technology Feasibility Studies", "Proof of Concept Development", "Research Paper Implementation", "Innovation Lab Setup", "Patent Strategy & Filing", "Academic-Industry Collaboration"] },
-  { id: "quantum", icon: Atom, title: "Quantum Technology", description: "Pioneer the next frontier with quantum computing, cryptography, and simulation solutions.", details: ["Quantum Algorithm Development", "Quantum-Safe Cryptography", "Quantum Machine Learning", "Quantum Simulation & Modeling", "Hybrid Classical-Quantum Systems", "Quantum Error Correction"] },
-];
+// Icons are the only React-specific part of a service; everything else lives in site-content.ts
+// so the static SEO pages, llms.txt and this page always say the same thing.
+const ICONS: Record<string, LucideIcon> = {
+  "ai-ml": Brain,
+  analytics: BarChart3,
+  "web-dev": Globe,
+  "mobile-dev": Smartphone,
+  cloud: Cloud,
+  erp: Database,
+  security: Shield,
+  blockchain: Cpu,
+  rnd: Microscope,
+  quantum: Atom,
+};
 
 const Services = () => {
   return (
@@ -42,7 +47,7 @@ const Services = () => {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="section-title mb-6"
             >
-              Technology Solutions That{" "}
+              AI Engineering and Software That{" "}
               <span className="gradient-text text-glow">Drive Growth</span>
             </motion.h1>
             <motion.p
@@ -51,8 +56,9 @@ const Services = () => {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="section-subtitle"
             >
-              From AI-powered automation to cloud infrastructure, we deliver
-              end-to-end technology solutions tailored to your business needs.
+              We focus mainly on AI: agents, LLM applications, voice AI and automation.
+              We also build and run the software around it: web, mobile, cloud and
+              enterprise systems.
             </motion.p>
           </div>
         </div>
@@ -62,53 +68,88 @@ const Services = () => {
       <section className="py-20">
         <div className="container mx-auto px-6">
           <div className="space-y-16">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.id}
-                id={service.id}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -60 : 60 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className={`grid md:grid-cols-2 gap-12 items-center`}
-              >
-                <div className={index % 2 === 1 ? "md:order-2" : ""}>
+            {SERVICES.map((service, index) => {
+              const Icon = ICONS[service.id] ?? Brain;
+              const startsGroup = index === 0 || SERVICES[index - 1].group !== service.group;
+              const group = SERVICE_GROUPS[service.group];
+              return (
+                <Fragment key={service.id}>
+                  {startsGroup && (
+                    <div className={index === 0 ? "" : "pt-8"}>
+                      <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground/50">
+                        {group.title}
+                      </h2>
+                      <p className="mt-2 max-w-2xl text-foreground/60">{group.blurb}</p>
+                      <div className="mt-6 h-px bg-border" />
+                    </div>
+                  )}
                   <motion.div
-                    className="icon-container mb-6"
-                    transition={{ type: "spring", stiffness: 300 }}
+                    id={service.id}
+                    initial={{ opacity: 0, x: index % 2 === 0 ? -60 : 60 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="grid md:grid-cols-2 gap-12 items-center scroll-mt-28"
                   >
-                    <service.icon size={32} />
-                  </motion.div>
-                  <h2 className="font-display text-3xl font-bold mb-4">{service.title}</h2>
-                  <p className="text-foreground/60 text-lg mb-6 leading-relaxed">{service.description}</p>
-                  <Button asChild className="btn-hero">
-                    <Link to="/contact">
-                      Get Started
-                      <ArrowRight className="ml-2 h-5 w-5" />
-                    </Link>
-                  </Button>
-                </div>
-
-                <div className={`glass-card ${index % 2 === 1 ? "md:order-1" : ""}`}>
-                  <h3 className="font-display font-semibold text-lg mb-4">What We Offer</h3>
-                  <ul className="space-y-3">
-                    {service.details.map((detail, i) => (
-                      <motion.li
-                        key={detail}
-                        className="flex items-start gap-3"
-                        initial={{ opacity: 0, x: -15 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.3, delay: i * 0.06 }}
+                    <div className={index % 2 === 1 ? "md:order-2" : ""}>
+                      <motion.div
+                        className="icon-container mb-6"
+                        transition={{ type: "spring", stiffness: 300 }}
                       >
-                        <CheckCircle2 className="h-5 w-5 text-foreground flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground/60">{detail}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            ))}
+                        <Icon size={32} />
+                      </motion.div>
+                      <h3 className="font-display text-3xl font-bold mb-4">{service.title}</h3>
+                      <p className="text-foreground/60 text-lg mb-6 leading-relaxed">{service.description}</p>
+                      <Button asChild className="btn-hero">
+                        <Link to="/contact">
+                          Get Started
+                          <ArrowRight className="ml-2 h-5 w-5" />
+                        </Link>
+                      </Button>
+                    </div>
+
+                    <div className={`glass-card ${index % 2 === 1 ? "md:order-1" : ""}`}>
+                      <h4 className="font-display font-semibold text-lg mb-4">What We Offer</h4>
+                      <ul className="space-y-3">
+                        {service.details.map((detail, i) => (
+                          <motion.li
+                            key={detail}
+                            className="flex items-start gap-3"
+                            initial={{ opacity: 0, x: -15 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.3, delay: i * 0.06 }}
+                          >
+                            <CheckCircle2 className="h-5 w-5 text-foreground flex-shrink-0 mt-0.5" />
+                            <span className="text-foreground/60">{detail}</span>
+                          </motion.li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                </Fragment>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ: the same questions are published as FAQPage structured data */}
+      <section className="py-20" aria-labelledby="faq-heading">
+        <div className="container mx-auto px-6">
+          <div className="mx-auto max-w-3xl">
+            <h2 id="faq-heading" className="section-title mb-10">Frequently asked questions</h2>
+            <div className="space-y-3">
+              {FAQ.map((item) => (
+                <details key={item.question} className="group rounded-xl border border-border bg-card/50 p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                    {item.question}
+                    <ChevronDown className="h-5 w-5 flex-shrink-0 text-foreground/50 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-foreground/60">{item.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -8,6 +8,7 @@ import { Loader2 } from "lucide-react";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import Layout from "@/components/layout/Layout";
 import Index from "./pages/Index";
+import { useSeo } from "@/hooks/useSeo";
 
 // Every page except the home page is loaded on demand, which keeps the first
 // download small. Admin code is never downloaded by ordinary visitors.
@@ -84,6 +85,12 @@ class ErrorBoundary extends Component<EBProps, EBState> {
 
 const queryClient = new QueryClient();
 
+/** Keeps title, meta, canonical and structured data right for every route, including 404 and admin. */
+const SeoManager = () => {
+  useSeo();
+  return null;
+};
+
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
@@ -92,6 +99,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <SeoManager />
             <Suspense fallback={<FullPageFallback />}>
               <Routes>
                 {/* Public site: one persistent shell (header, footer, chatbot) */}
