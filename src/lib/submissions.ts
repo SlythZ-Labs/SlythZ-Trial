@@ -108,3 +108,8 @@ export const subscribeToNewsletter = async (rawEmail: string): Promise<Subscribe
   await send("Newsletter signup", { email, message: `${email} asked to join the newsletter.` });
   return "subscribed";
 };
+
+export const submitChatTranscript = (history: { role: "user" | "assistant"; text: string }[]) =>
+  send("Website chat conversation", {
+    conversation: history.map((m) => (m.role === "user" ? "Visitor: " : "Bot: ") + m.text).join("\n"),
+  });

@@ -25,6 +25,10 @@ const Privacy = () => (
               <strong>Newsletter:</strong> your email address.
             </p>
             <p>
+              <strong>Chat assistant:</strong> if you use the chat window, the messages you type are
+              emailed to our team when you close it.
+            </p>
+            <p>
               <strong>Usage data:</strong> we use Google Analytics for Firebase to understand how the
               site is used (pages visited, device and browser type, approximate location). This
               data is aggregated and is not used to identify you personally.

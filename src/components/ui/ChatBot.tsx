@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Bot, User, Sparkles } from "lucide-react";
-import { sendEmailViaBackendAPI, IChatTicketPayload } from "@/lib/integrations/email";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -132,6 +131,7 @@ const ChatBot = () => {
   const [hasNewMessage, setHasNewMessage] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const lastSentCount = useRef(0);
 
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -151,20 +151,17 @@ const ChatBot = () => {
   const handleClose = useCallback(() => {
     setIsOpen(false);
     
-    // If user sent messages, save session
-    const hasUserMessages = messages.some(m => m.role === 'user');
-    if (hasUserMessages) {
-      const payload: IChatTicketPayload = {
-        sessionId: Math.random().toString(36).substring(2, 10),
-        timestamp: new Date().toISOString(),
-        conversationHistory: messages.map(m => ({
-          role: m.role === 'bot' ? 'assistant' : 'user',
-          text: m.text
-        }))
-      };
-      
-      // Fire and forget
-      sendEmailViaBackendAPI('/api/v1/chatbot', payload).catch(console.error);
+    // Email the conversation to the team, once per new visitor message.
+    const userCount = messages.filter((m) => m.role === "user").length;
+    if (userCount > lastSentCount.current) {
+      lastSentCount.current = userCount;
+      const history = messages.map((m) => ({
+        role: m.role === "bot" ? ("assistant" as const) : ("user" as const),
+        text: m.text,
+      }));
+      import("@/lib/submissions")
+        .then((m) => m.submitChatTranscript(history))
+        .catch(console.error);
     }
   }, [messages]);
 
