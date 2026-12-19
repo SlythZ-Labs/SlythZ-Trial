@@ -13,7 +13,6 @@ import { useSeo } from "@/hooks/useSeo";
 // Every page except the home page is loaded on demand, which keeps the first
 // download small. Admin code is never downloaded by ordinary visitors.
 const Services = lazy(() => import("./pages/Services"));
-const Industries = lazy(() => import("./pages/Industries"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Careers = lazy(() => import("./pages/Careers"));
@@ -106,7 +105,6 @@ const App = () => (
                 <Route element={<Layout />}>
                   <Route path="/" element={<Index />} />
                   <Route path="/services" element={<Services />} />
-                  <Route path="/industries" element={<Industries />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/careers" element={<Careers />} />

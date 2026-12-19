@@ -18,6 +18,25 @@ export default function seoPlugin(): Plugin {
   return {
     name: "slythz-seo",
     apply: "build",
+    // Preload the above-the-fold fonts: they are self-hosted with font-display: swap, so
+    // without this the text would reflow when they arrive.
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const wanted = [
+          /inter-latin-400-normal/,
+          /playfair-display-latin-400-normal/,
+          /playfair-display-latin-400-italic/,
+          /playfair-display-latin-500-normal/,
+        ];
+        const links = Object.keys(ctx.bundle)
+          .filter((f) => f.endsWith(".woff2") && wanted.some((w) => w.test(f)))
+          .map((f) => `  <link rel="preload" as="font" type="font/woff2" href="/${f}" crossorigin />`)
+          .join("\n");
+        return links ? html.replace("</head>", `${links}\n</head>`) : html;
+      },
+    },
     configResolved(config) {
       outDir = config.build.outDir;
       root = config.root;

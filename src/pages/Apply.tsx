@@ -18,7 +18,9 @@ import { Textarea } from "@/components/ui/textarea";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
-import { submitApplication } from "@/lib/submissions";
+// Firestore (and Analytics/Auth with it) is only needed once the form is sent, so it loads then.
+const submitApplication = async (...args: Parameters<typeof import("@/lib/submissions").submitApplication>) =>
+  (await import("@/lib/submissions")).submitApplication(...args);
 import { isValidEmail, isValidHttpUrl } from "@/lib/validators";
 
 const Apply = () => {
@@ -164,7 +166,7 @@ const Apply = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block"
+              className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block"
             >
               Apply Now
             </motion.span>

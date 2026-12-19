@@ -28,5 +28,5 @@ jobs:
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SLYTHZ_8F1CB }}
-          projectId: slythz-8f1cb
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SLYTHZ }}
+          projectId: slythz-labs-site

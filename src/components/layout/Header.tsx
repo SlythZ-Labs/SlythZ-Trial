@@ -12,7 +12,6 @@ const navLinks = [
   { name: "Capabilities", to: "/#expertise" },
   { name: "Solutions", to: "/#works" },
   { name: "Services", to: "/services" },
-  { name: "Industries", to: "/industries" },
   { name: "Careers", to: "/careers" },
   { name: "Contact", to: "/contact" },
 ];

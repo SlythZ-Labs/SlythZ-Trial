@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import SectionLink from "@/components/layout/SectionLink";
 import Reveal from "@/components/home/Reveal";
+import handLeft640 from "@/assets/hands/hand-left-640.webp";
+import handLeft1200 from "@/assets/hands/hand-left-1200.webp";
+import handRight640 from "@/assets/hands/hand-right-640.webp";
+import handRight1200 from "@/assets/hands/hand-right-1200.webp";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -79,14 +83,17 @@ const HomeHero = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
       </div>
 
-      {/* the two floating hands, from the design this follows (hosted on its CDN) */}
+      {/* the two floating hands, from the design this follows (self-hosted WebP, two sizes each) */}
       <div className="pointer-events-none absolute -left-[7%] top-[4.5rem] z-10 w-[58vw] max-w-[1000px] animate-float-left opacity-95 sm:top-[5rem] sm:w-[46vw] md:-left-[4%] md:top-[3.5rem] md:w-[44vw] lg:w-[38vw] xl:w-[41vw] [@media(max-height:540px)]:top-[3.5rem] [@media(max-height:540px)]:w-[30vw] [@media(max-height:540px)]:opacity-70" aria-hidden="true">
         <motion.div style={{ x: leftX, y: leftY }}>
           <img
-            src="https://framerusercontent.com/images/KNhiA5A2ykNYqNkj04Hk6BVg5A.png?width=1540&height=1320"
+            src={handLeft1200}
+            srcSet={`${handLeft640} 640w, ${handLeft1200} 1200w`}
+            sizes="(min-width: 1280px) 41vw, (min-width: 1024px) 38vw, (min-width: 768px) 44vw, 58vw"
             alt=""
-            width={1540}
-            height={1320}
+            width={1200}
+            height={1029}
+            fetchPriority="high"
             decoding="async"
             className="h-auto w-full object-contain"
           />
@@ -95,10 +102,13 @@ const HomeHero = () => {
       <div className="pointer-events-none absolute -right-[8%] bottom-0 z-10 w-[70vw] max-w-[900px] animate-float-right opacity-95 sm:w-[46vw] md:-right-[3%] md:bottom-[-2%] md:w-[41vw] lg:w-[35vw] xl:w-[38vw] [@media(max-height:540px)]:w-[27vw] [@media(max-height:540px)]:opacity-70" aria-hidden="true">
         <motion.div style={{ x: rightX, y: rightY }}>
           <img
-            src="https://framerusercontent.com/images/X89VFCABCEjjZ4oLGa3PjbOmsA.png?width=1542&height=1002"
+            src={handRight1200}
+            srcSet={`${handRight640} 640w, ${handRight1200} 1200w`}
+            sizes="(min-width: 1280px) 38vw, (min-width: 1024px) 35vw, (min-width: 768px) 41vw, 70vw"
             alt=""
-            width={1542}
-            height={1002}
+            width={1200}
+            height={780}
+            fetchPriority="high"
             decoding="async"
             className="h-auto w-full object-contain"
           />

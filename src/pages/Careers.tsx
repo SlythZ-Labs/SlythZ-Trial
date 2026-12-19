@@ -49,15 +49,15 @@ const Careers = () => {
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
             <motion.span
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block"
+              className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block"
             >
               Careers
             </motion.span>
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
               className="section-title mb-6"
@@ -66,7 +66,7 @@ const Careers = () => {
               <span className="gradient-text text-glow">With Us</span>
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
               className="section-subtitle"
@@ -83,7 +83,7 @@ const Careers = () => {
         <div className="container mx-auto px-6">
           <AnimatedSection>
             <div className="text-center mb-16">
-              <span className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block">Why SlythZ</span>
+              <span className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block">Why SlythZ</span>
               <h2 className="section-title">Why You'll Love Working Here</h2>
             </div>
           </AnimatedSection>
@@ -116,7 +116,7 @@ const Careers = () => {
         <div className="container mx-auto px-6">
           <AnimatedSection>
             <div className="text-center mb-16">
-              <span className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block">Open Positions</span>
+              <span className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block">Open Positions</span>
               <h2 className="section-title">Current Openings</h2>
             </div>
           </AnimatedSection>
@@ -158,7 +158,7 @@ const Careers = () => {
             {/* Empty state */}
             {!loading && !loadError && jobs.length === 0 && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="text-center py-16"
               >

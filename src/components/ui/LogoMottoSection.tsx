@@ -13,7 +13,7 @@ const LogoMottoSection = () => {
           transition={{ duration: 0.8 }}
           className="glass-card p-12 text-center max-w-2xl mx-auto relative"
         >
-          <img src={logo} alt="SlythZ Logo" className="w-24 h-24 mx-auto mb-6" />
+          <img src={logo} alt="SlythZ Logo" className="w-24 h-24 mx-auto mb-6 object-contain" />
           <motion.h2
             className="font-display text-3xl font-bold mb-4"
             initial={{ opacity: 0, y: 15 }}

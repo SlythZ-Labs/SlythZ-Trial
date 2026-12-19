@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, it, expect } from "vitest";
 import { ROUTES, buildJsonLd, getRouteSeo, indexableRoutes, normalizePath } from "@/lib/seo";
 import { renderLlmsTxt, renderRouteHtml, renderSitemap } from "@/lib/seo-render";
@@ -97,5 +99,35 @@ describe("sitemap and llms.txt", () => {
     expect(txt.startsWith("# SLYTHZ LABS")).toBe(true);
     expect(txt).toContain("software services");
     for (const s of SERVICES) expect(txt).toContain(s.title);
+  });
+});
+
+describe("hosting and crawler config", () => {
+  const root = resolve(__dirname, "../..");
+  const firebase = JSON.parse(readFileSync(resolve(root, "firebase.json"), "utf8")).hosting;
+  const robots = readFileSync(resolve(root, "public/robots.txt"), "utf8");
+
+  it("serves real 404s: no catch-all rewrite now that every route is a static file", () => {
+    expect(firebase.rewrites).toBeUndefined();
+    expect(firebase.cleanUrls).toBe(true);
+    expect(firebase.trailingSlash).toBe(false);
+  });
+
+  it("has no Industries page; the old URL redirects permanently to Services", () => {
+    expect(ROUTES.some((r) => r.path === "/industries")).toBe(false);
+    expect(firebase.redirects).toContainEqual({ source: "/industries", destination: "/services", type: 301 });
+    expect(renderSitemap("2026-12-14")).not.toContain("/industries");
+  });
+
+  it("does not restate the AI-crawler policy that Cloudflare manages on the live domain", () => {
+    expect(robots).toMatch(/User-agent: \*\s+Allow: \//);
+    expect(robots).toContain("Sitemap: https://slythz.com/sitemap.xml");
+    for (const bot of ["GPTBot", "ClaudeBot", "Google-Extended"]) expect(robots).not.toContain(bot);
+  });
+
+  it("does not hotlink third-party fonts or images (CSP and first paint)", () => {
+    const html = readFileSync(resolve(root, "index.html"), "utf8");
+    expect(html).not.toContain("fonts.googleapis.com");
+    expect(JSON.stringify(firebase.headers)).not.toContain("fonts.googleapis.com");
   });
 });

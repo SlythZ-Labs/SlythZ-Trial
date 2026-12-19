@@ -34,15 +34,15 @@ const Services = () => {
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-3xl">
             <motion.span
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block"
+              className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block"
             >
               Our Services
             </motion.span>
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
               className="section-title mb-6"
@@ -51,7 +51,7 @@ const Services = () => {
               <span className="gradient-text text-glow">Drive Growth</span>
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
               className="section-subtitle"
@@ -76,7 +76,7 @@ const Services = () => {
                 <Fragment key={service.id}>
                   {startsGroup && (
                     <div className={index === 0 ? "" : "pt-8"}>
-                      <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground/50">
+                      <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-foreground/70">
                         {group.title}
                       </h2>
                       <p className="mt-2 max-w-2xl text-foreground/60">{group.blurb}</p>

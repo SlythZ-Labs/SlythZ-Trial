@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { useLocation, useOutlet } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -29,7 +30,10 @@ const Layout = () => {
         <Header />
         <main id="main" className="relative isolate flex-1">
           {!isHome && <div aria-hidden="true" className="sky-haze pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px]" />}
-          <PageTransition>{outlet}</PageTransition>
+          {/* A page that is still loading keeps the header in place and reserves a full screen, so the footer never flashes up and then jumps */}
+          <PageTransition>
+            <Suspense fallback={<div className="min-h-[100svh]" aria-hidden="true" />}>{outlet}</Suspense>
+          </PageTransition>
         </main>
         <Footer />
       </div>

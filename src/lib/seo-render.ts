@@ -37,7 +37,6 @@ const setMeta = (html: string, attr: "name" | "property", key: string, content: 
 const NAV_LINKS: Array<[string, string]> = [
   ["/", "Home"],
   ["/services", "Services"],
-  ["/industries", "Industries"],
   ["/about", "About"],
   ["/contact", "Contact"],
   ["/careers", "Careers"],

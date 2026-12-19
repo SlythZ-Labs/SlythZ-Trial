@@ -57,19 +57,6 @@ export const ROUTES: RouteSeo[] = [
     index: true,
   },
   {
-    path: "/industries",
-    label: "Industries",
-    title: "Industries We Serve | SLYTHZ LABS",
-    description:
-      "AI and software solutions for fintech, e-commerce, healthcare, education, telecom, startups and more. Explore the sectors SLYTHZ LABS works in.",
-    h1: "Deep Expertise Across Diverse Sectors",
-    summary:
-      "SLYTHZ LABS applies AI and software engineering across fintech and banking, e-commerce and retail, healthcare, education, telecommunications, startups, automotive, real estate and R&D.",
-    pageType: "CollectionPage",
-    priority: 0.7,
-    index: true,
-  },
-  {
     path: "/about",
     label: "About",
     title: "About SLYTHZ LABS | AI-Focused Technology Company",

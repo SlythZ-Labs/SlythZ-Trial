@@ -32,15 +32,15 @@ const About = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <motion.span
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 1, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}
-                className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block"
+                className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block"
               >
                 About Us
               </motion.span>
               <motion.h1
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 1, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
                 className="section-title mb-6"
@@ -49,7 +49,7 @@ const About = () => {
                 <span className="gradient-text text-glow">Tomorrow's Tech</span>
               </motion.h1>
               <motion.p
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 1, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
                 className="text-foreground/70 text-lg leading-relaxed mb-8"
@@ -60,7 +60,7 @@ const About = () => {
                 innovative solutions that transform how companies operate.
               </motion.p>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className="flex flex-wrap gap-3"
@@ -110,7 +110,7 @@ const About = () => {
         <div className="container mx-auto px-6">
           <AnimatedSection variant="fade-up">
             <div className="text-center mb-16">
-              <span className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block">Our Values</span>
+              <span className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block">Our Values</span>
               <h2 className="section-title">What Drives Us</h2>
             </div>
           </AnimatedSection>
@@ -143,7 +143,7 @@ const About = () => {
         <div className="container mx-auto px-6">
           <AnimatedSection variant="fade-up">
             <div className="text-center mb-16">
-              <span className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block">Our Journey</span>
+              <span className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block">Our Journey</span>
               <h2 className="section-title">Milestones</h2>
             </div>
           </AnimatedSection>

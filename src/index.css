@@ -1,4 +1,4 @@
-/* Fonts (Inter) are loaded from index.html with <link> tags so they
+/* Fonts (Inter, Playfair Display) are self-hosted and imported in src/main.tsx so they
    don't block CSS parsing the way @import does. */
 
 @tailwind base;

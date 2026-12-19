@@ -7,7 +7,9 @@ import { useToast } from "@/hooks/use-toast";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
-import { submitContactMessage } from "@/lib/submissions";
+// Firestore (and Analytics/Auth with it) is only needed once the form is sent, so it loads then.
+const submitContactMessage = async (...args: Parameters<typeof import("@/lib/submissions").submitContactMessage>) =>
+  (await import("@/lib/submissions")).submitContactMessage(...args);
 import { isValidEmail } from "@/lib/validators";
 
 const offices = [
@@ -85,11 +87,11 @@ const Contact = () => {
       <section className="pt-32 pb-20 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-3xl">
-            <motion.span initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="text-foreground/50 font-semibold uppercase tracking-wider text-sm mb-4 block">Contact Us</motion.span>
-            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="section-title mb-6">
+            <motion.span initial={{ opacity: 1, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="text-foreground/70 font-semibold uppercase tracking-wider text-sm mb-4 block">Contact Us</motion.span>
+            <motion.h1 initial={{ opacity: 1, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="section-title mb-6">
               Let's Build the <span className="gradient-text text-glow">Future Together</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="section-subtitle">
+            <motion.p initial={{ opacity: 1, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="section-subtitle">
               Ready to transform your business? Get in touch with our team of experts for a free consultation.
             </motion.p>
           </div>
