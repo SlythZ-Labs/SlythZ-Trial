@@ -112,7 +112,7 @@ const Careers = () => {
                   <Briefcase className="w-8 h-8 text-foreground/30" />
                 </div>
                 <h3 className="font-display text-xl font-bold mb-2">No Openings Right Now</h3>
-                <p className="text-foreground/50 max-w-sm mx-auto">
+                <p className="text-foreground/70 max-w-sm mx-auto">
                   We don't have any open positions at the moment, but feel free to submit your resume below — we'll reach out when something fits.
                 </p>
               </motion.div>
