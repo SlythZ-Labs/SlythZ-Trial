@@ -1,17 +1,14 @@
-import {
-  addDoc,
-  collection,
-  doc,
-  serverTimestamp,
-  setDoc,
-} from "firebase/firestore";
-import { db } from "./firebase";
-
 /**
- * Public form submissions are written straight to Firestore. Firestore rules
- * (firestore.rules) allow `create` only, with strict field validation, so the
- * public can submit but never read, change or delete anything.
+ * Public forms are sent by email through FormSubmit (https://formsubmit.co).
+ * There is no database and no login: every submission lands in these inboxes.
+ * The first address is the main recipient, the rest receive a copy (CC).
+ * FormSubmit asks the main address to confirm once, on the very first
+ * submission, by clicking a link in an email it sends.
  */
+export const FORM_RECIPIENTS = ["slythz@outlook.com", "promitsrkr@gmail.com", "yeaminmahmudres@gmail.com"];
+
+const ENDPOINT = "https://formsubmit.co/ajax/";
+const SUBMIT_TIMEOUT_MS = 15000;
 
 export class SubmissionError extends Error {
   code: string;
@@ -22,54 +19,45 @@ export class SubmissionError extends Error {
   }
 }
 
-const requireDb = () => {
-  if (!db) {
-    throw new SubmissionError(
-      "The site is not connected to its database right now.",
-      "no-database",
-    );
-  }
-  return db;
-};
-
-const clean = <T extends Record<string, unknown>>(data: T) => {
-  const out: Record<string, unknown> = {};
+const clean = (data: Record<string, unknown>) => {
+  const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(data)) {
     if (v === undefined || v === null) continue;
-    out[k] = typeof v === "string" ? v.trim() : v;
+    const text = String(v).trim();
+    if (text) out[k] = text;
   }
   return out;
 };
 
-// Firestore queues writes while offline and only resolves once the server
-// acknowledges them, so without a timeout a form could spin forever.
-const SUBMIT_TIMEOUT_MS = 15000;
-
-const withTimeout = <R>(promise: Promise<R>): Promise<R> =>
-  new Promise<R>((resolve, reject) => {
-    const timer = setTimeout(
-      () => reject(new SubmissionError("The request timed out.", "timeout")),
-      SUBMIT_TIMEOUT_MS,
-    );
-    promise.then(
-      (v) => {
-        clearTimeout(timer);
-        resolve(v);
-      },
-      (e) => {
-        clearTimeout(timer);
-        reject(e);
-      },
-    );
-  });
-
-const wrap = async <R>(fn: () => Promise<R>): Promise<R> => {
+const send = async (subject: string, fields: Record<string, unknown>) => {
+  const [main, ...cc] = FORM_RECIPIENTS;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
   try {
-    return await withTimeout(fn());
+    const res = await fetch(ENDPOINT + encodeURIComponent(main), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        ...clean(fields),
+        _subject: subject,
+        _template: "table",
+        _captcha: "false",
+        ...(cc.length ? { _cc: cc.join(",") } : {}),
+      }),
+      signal: controller.signal,
+    });
+    const body = await res.json().catch(() => ({}));
+    const ok = res.ok && (body.success === true || body.success === "true");
+    if (!ok) throw new SubmissionError("Could not send your message.", "rejected");
   } catch (err) {
     if (err instanceof SubmissionError) throw err;
-    const code = (err as { code?: string })?.code ?? "unknown";
-    throw new SubmissionError("Could not send your message.", code);
+    const aborted = (err as { name?: string })?.name === "AbortError";
+    throw new SubmissionError(
+      aborted ? "The request timed out." : "Could not send your message.",
+      aborted ? "timeout" : "network",
+    );
+  } finally {
+    clearTimeout(timer);
   }
 };
 
@@ -83,12 +71,13 @@ export interface ContactSubmission {
 }
 
 export const submitContactMessage = (data: ContactSubmission) =>
-  wrap(async () => {
-    const database = requireDb();
-    await addDoc(collection(database, "contactMessages"), {
-      ...clean({ ...data }),
-      createdAt: serverTimestamp(),
-    });
+  send(`Website contact: ${data.subject}`.slice(0, 150), {
+    name: data.fullName,
+    email: data.email,
+    phone: data.phone,
+    company: data.company,
+    subject: data.subject,
+    message: data.message,
   });
 
 export interface ApplicationSubmission {
@@ -102,32 +91,20 @@ export interface ApplicationSubmission {
 }
 
 export const submitApplication = (data: ApplicationSubmission) =>
-  wrap(async () => {
-    const database = requireDb();
-    await addDoc(collection(database, "applications"), {
-      ...clean({ ...data }),
-      createdAt: serverTimestamp(),
-    });
+  send(`Job application: ${data.roleApplied}`.slice(0, 150), {
+    name: data.fullName,
+    email: data.email,
+    phone: data.phone,
+    role: data.roleApplied,
+    resume_link: data.resumeUrl,
+    linkedin: data.linkedinUrl,
+    cover_letter: data.coverLetter,
   });
 
 export type SubscribeResult = "subscribed" | "already";
 
-export const subscribeToNewsletter = (rawEmail: string) =>
-  wrap<SubscribeResult>(async () => {
-    const database = requireDb();
-    const email = rawEmail.trim().toLowerCase();
-    try {
-      // Document id = email, and rules only allow `create`, so a duplicate
-      // sign-up is rejected by Firestore instead of creating a second record.
-      await setDoc(doc(database, "subscribers", email), {
-        email,
-        createdAt: serverTimestamp(),
-      });
-      return "subscribed";
-    } catch (err) {
-      if ((err as { code?: string })?.code === "permission-denied") {
-        return "already";
-      }
-      throw err;
-    }
-  });
+export const subscribeToNewsletter = async (rawEmail: string): Promise<SubscribeResult> => {
+  const email = rawEmail.trim().toLowerCase();
+  await send("Newsletter signup", { email, message: `${email} asked to join the newsletter.` });
+  return "subscribed";
+};

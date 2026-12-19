@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
-import { useCallback, useEffect, useState } from "react";
 import { Briefcase, MapPin, Clock, ArrowRight, Rocket, Heart, Zap, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import LogoMottoSection from "@/components/ui/LogoMottoSection";
 import { motion } from "framer-motion";
-import { getJobs, type Job } from "@/lib/jobs";
+import { JOBS as jobs } from "@/lib/jobs";
 import {
   Accordion,
   AccordionContent,
@@ -21,26 +20,6 @@ const perks = [
 ];
 
 const Careers = () => {
-  const [jobs, setJobs] = useState<Job[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState(false);
-
-  const loadJobs = useCallback(() => {
-    setLoading(true);
-    setLoadError(false);
-    getJobs()
-      .then(setJobs)
-      .catch((err) => {
-        console.error("Failed to load jobs:", err);
-        setLoadError(true);
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  useEffect(() => {
-    loadJobs();
-  }, [loadJobs]);
-
   return (
     <>
       {/* Hero */}
@@ -122,41 +101,8 @@ const Careers = () => {
           </AnimatedSection>
 
           <div className="max-w-4xl mx-auto space-y-4">
-            {/* Loading skeletons */}
-            {loading &&
-              Array.from({ length: 4 }).map((_, i) => (
-                <motion.div
-                  key={`skel-${i}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: i * 0.08 }}
-                  className="service-card flex flex-col md:flex-row md:items-center justify-between gap-4"
-                >
-                  <div className="flex-1 space-y-3">
-                    <div className="h-6 w-56 bg-foreground/10 rounded-lg animate-pulse" />
-                    <div className="flex gap-4">
-                      <div className="h-4 w-24 bg-foreground/[0.07] rounded animate-pulse" />
-                      <div className="h-4 w-28 bg-foreground/[0.07] rounded animate-pulse" />
-                      <div className="h-4 w-20 bg-foreground/[0.07] rounded animate-pulse" />
-                    </div>
-                  </div>
-                  <div className="h-9 w-28 bg-foreground/10 rounded-md animate-pulse" />
-                </motion.div>
-              ))}
-
-            {/* Load error */}
-            {!loading && loadError && (
-              <div role="alert" className="text-center py-16">
-                <h3 className="font-display text-xl font-bold mb-2">We couldn&apos;t load the openings</h3>
-                <p className="text-foreground/50 mb-6">Please check your connection and try again.</p>
-                <Button onClick={loadJobs} variant="outline" className="btn-hero-outline">
-                  Try again
-                </Button>
-              </div>
-            )}
-
             {/* Empty state */}
-            {!loading && !loadError && jobs.length === 0 && (
+            {jobs.length === 0 && (
               <motion.div
                 initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -173,8 +119,7 @@ const Careers = () => {
             )}
 
             {/* Job cards */}
-            {!loading &&
-              jobs.map((job, i) => (
+            {jobs.map((job, i) => (
                 <motion.div
                   key={job.id}
                   initial={{ opacity: 0, y: 20 }}

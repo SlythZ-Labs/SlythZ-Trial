@@ -11,7 +11,6 @@ import Index from "./pages/Index";
 import { useSeo } from "@/hooks/useSeo";
 
 // Every page except the home page is loaded on demand, which keeps the first
-// download small. Admin code is never downloaded by ordinary visitors.
 const Services = lazy(() => import("./pages/Services"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -19,8 +18,6 @@ const Careers = lazy(() => import("./pages/Careers"));
 const Apply = lazy(() => import("./pages/Apply"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
-const Admin = lazy(() => import("./pages/Admin"));
-const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const FullPageFallback = () => (
@@ -112,8 +109,6 @@ const App = () => (
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="/terms" element={<Terms />} />
                 </Route>
-                <Route path="/admin/login" element={<AdminLogin />} />
-                <Route path="/admin" element={<Admin />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

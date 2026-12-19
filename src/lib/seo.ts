@@ -129,28 +129,6 @@ export const ROUTES: RouteSeo[] = [
     priority: 0,
     index: false,
   },
-  {
-    path: "/admin",
-    label: "Admin",
-    title: "Admin | SLYTHZ LABS",
-    description: "SLYTHZ LABS admin.",
-    h1: "Admin Portal",
-    summary: "SLYTHZ LABS admin.",
-    pageType: "WebPage",
-    priority: 0,
-    index: false,
-  },
-  {
-    path: "/admin/login",
-    label: "Admin Login",
-    title: "Admin Login | SLYTHZ LABS",
-    description: "SLYTHZ LABS admin login.",
-    h1: "Admin Portal",
-    summary: "SLYTHZ LABS admin login.",
-    pageType: "WebPage",
-    priority: 0,
-    index: false,
-  },
 ];
 
 /** Used for any URL that is not in the table (the 404 page): never indexed. */

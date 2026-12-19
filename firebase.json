@@ -4,15 +4,16 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
-      { "source": "/industries", "destination": "/services", "type": 301 }
+      {
+        "source": "/industries",
+        "destination": "/services",
+        "type": 301
+      }
     ],
     "ignore": [
       "firebase.json",
       "firebase-debug.log",
       ".firebaserc",
-      "database.rules.json",
-      "firestore.rules",
-      "firestore.indexes.json",
       "**/.*",
       "**/node_modules/**"
     ],
@@ -61,9 +62,5 @@
         ]
       }
     ]
-  },
-  "firestore": {
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
   }
 }

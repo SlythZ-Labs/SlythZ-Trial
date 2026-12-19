@@ -50,9 +50,9 @@ const Privacy = () => (
         title: "Where it is stored and who can see it",
         body: (
           <p>
-            Form submissions are stored in Google Firebase (Cloud Firestore) and are visible only to
-            authorised SlythZ Labs staff. Google processes data on our behalf under its own terms
-            and security commitments, and may process it in data centres outside your country.
+            Form submissions are not kept in a database on this site. They are sent by email, through
+            the FormSubmit service, to authorised SlythZ Labs staff. FormSubmit handles the message
+            while delivering it, and our email providers store it afterwards.
           </p>
         ),
       },
